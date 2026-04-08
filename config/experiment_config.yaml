@@ -1,0 +1,53 @@
+simulation:
+  n_agents: 500          # total agents in the market
+  n_ticks: 1000          # trading periods per simulation
+  n_mc_runs: 20          # Monte Carlo replications per parameter set
+  tick_duration_ms: 100  # milliseconds per tick (for Hawkes calibration)
+  seed_base: 42
+
+market:
+  initial_price: 100.0
+  tick_size: 0.01
+  lot_size: 100
+  lob_depth: 10          # price levels tracked each side
+
+agents:
+  # Fractions must sum to 1.0
+  llm_fraction: 0.30         # LLM-powered agents (main variable)
+  zi_fraction: 0.40          # zero-intelligence random agents
+  human_proxy_fraction: 0.30 # mean-reverting human proxies
+
+  llm_homogeneity: 0.80   # fraction of LLM agents using the SAME model/prompt
+                           # 0.0 = fully heterogeneous, 1.0 = fully homogeneous
+                           # THIS IS THE KEY INDEPENDENT VARIABLE
+
+  llm_model: "google/gemma-3-27b-it"  # primary model (NVIDIA NIM)
+  llm_model_alt: "gpt-4o-mini"         # used by (1-homogeneity) fraction
+
+  # Prompt template IDs (see agents.py)
+  primary_prompt: "momentum_aware_v1"
+  alt_prompt: "contrarian_v1"
+
+stress:
+  # Stress scenarios to inject
+  scenarios:
+    - name: "liquidity_gap"
+      trigger_tick: 400
+      zi_withdrawal_fraction: 0.70  # remove 70% of ZI liquidity suddenly
+    - name: "fat_finger"
+      trigger_tick: 400
+      shock_size_pct: -5.0          # synthetic 5% price drop order
+    - name: "news_shock"
+      trigger_tick: 400
+      sentiment_signal: -0.90       # extreme negative sentiment injected
+
+hawkes:
+  kernel: "exponential"     # exp decay kernel: mu + alpha*exp(-beta*(t-ti))
+  max_iter: 500
+  tol: 1e-6
+
+sweep:
+  # Parameter grid for the main CAT hypothesis test
+  llm_homogeneity_values: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  llm_fraction_values: [0.10, 0.20, 0.30, 0.50]
+  scenarios: ["liquidity_gap", "fat_finger", "news_shock"]

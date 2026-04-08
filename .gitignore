@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# API keys — NEVER commit
+.env
+*.env
+.env.*
+
+# Logs and scratch
+*.log
+results/*.txt
+results/_*.py
+results/dump_*.py
+results/regenerate_*.py
+results/extract_*.py
+results/analyze_*.py
+results/final_*.py
+results/check_*.py
+
+# Paper (submitted separately, not part of the code repo)
+paper/
+
+# Large raw parquet data (keep master_results.parquet)
+# Uncomment below to exclude raw per-run data from git:
+# results/raw/

@@ -1,0 +1,38 @@
+simulation:
+  n_agents: 20
+  n_ticks: 50
+  n_mc_runs: 2
+  tick_duration_ms: 100
+  seed_base: 42
+
+market:
+  initial_price: 100.0
+  tick_size: 0.01
+  lot_size: 100
+  lob_depth: 10
+
+agents:
+  llm_fraction: 0.30
+  zi_fraction: 0.40
+  human_proxy_fraction: 0.30
+  llm_homogeneity: 0.80
+  llm_model: "google/gemma-3-27b-it"
+  llm_model_alt: "gpt-4o-mini"
+  primary_prompt: "momentum_aware_v1"
+  alt_prompt: "contrarian_v1"
+
+stress:
+  scenarios:
+    - name: "news_shock"
+      trigger_tick: 25
+      sentiment_signal: -0.90
+
+hawkes:
+  kernel: "exponential"
+  max_iter: 500
+  tol: 1e-6
+
+sweep:
+  llm_homogeneity_values: [0.0, 1.0]
+  llm_fraction_values: [0.30]
+  scenarios: ["news_shock"]

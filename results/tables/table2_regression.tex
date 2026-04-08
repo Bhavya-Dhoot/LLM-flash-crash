@@ -1,0 +1,36 @@
+\begin{center}
+\begin{tabular}{lclc}
+\toprule
+\textbf{Dep. Variable:}                  & max\_drawdown\_pct & \textbf{  R-squared:         } &     0.035   \\
+\textbf{Model:}                          &        OLS         & \textbf{  Adj. R-squared:    } &     0.010   \\
+\textbf{Method:}                         &   Least Squares    & \textbf{  F-statistic:       } &     1.400   \\
+\textbf{Date:}                           &  Wed, 08 Apr 2026  & \textbf{  Prob (F-statistic):} &    0.236    \\
+\textbf{Time:}                           &      13:13:25      & \textbf{  Log-Likelihood:    } &   -258.45   \\
+\textbf{No. Observations:}               &          160       & \textbf{  AIC:               } &     526.9   \\
+\textbf{Df Residuals:}                   &          155       & \textbf{  BIC:               } &     542.3   \\
+\textbf{Df Model:}                       &            4       & \textbf{                     } &             \\
+\textbf{Covariance Type:}                &     nonrobust      & \textbf{                     } &             \\
+\bottomrule
+\end{tabular}
+\begin{tabular}{lcccccc}
+                                         & \textbf{coef} & \textbf{std err} & \textbf{t} & \textbf{P$> |$t$|$} & \textbf{[0.025} & \textbf{0.975]}  \\
+\midrule
+\textbf{Intercept}                       &       1.8019  &        0.444     &     4.055  &         0.000        &        0.924    &        2.680     \\
+\textbf{C(scenario\_clean)[T.NewsShock]} &       0.0810  &        0.195     &     0.414  &         0.679        &       -0.305    &        0.467     \\
+\textbf{llm\_homogeneity}                &       0.1233  &        0.646     &     0.191  &         0.849        &       -1.153    &        1.400     \\
+\textbf{llm\_fraction}                   &       0.1241  &        1.138     &     0.109  &         0.913        &       -2.124    &        2.373     \\
+\textbf{llm\_homogeneity:llm\_fraction}  &       1.0713  &        1.697     &     0.631  &         0.529        &       -2.280    &        4.423     \\
+\bottomrule
+\end{tabular}
+\begin{tabular}{lclc}
+\textbf{Omnibus:}       &  6.781 & \textbf{  Durbin-Watson:     } &    2.206  \\
+\textbf{Prob(Omnibus):} &  0.034 & \textbf{  Jarque-Bera (JB):  } &    6.801  \\
+\textbf{Skew:}          &  0.505 & \textbf{  Prob(JB):          } &   0.0334  \\
+\textbf{Kurtosis:}      &  3.016 & \textbf{  Cond. No.          } &     28.5  \\
+\bottomrule
+\end{tabular}
+%\caption{OLS Regression Results}
+\end{center}
+
+Notes: \newline
+ [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: >-
+  Do Homogeneous LLM Agents Create Flash Crashes?
+  Computational Asymmetry Theory and Systemic Risk
+  in AI-Mediated Financial Markets
+message: >-
+  If you use this software or its results, please cite
+  the accompanying paper.
+type: software
+authors:
+  - given-names: Bhavya
+    family-names: Dhoot
+    email: bhavya.dhoot2023@vitstudent.ac.in
+    affiliation: Vellore Institute of Technology, Vellore
+  - given-names: Parthiban
+    family-names: K
+    email: k.parthiban@vit.ac.in
+    affiliation: Vellore Institute of Technology, Vellore
+repository-code: "https://github.com/[USERNAME]/llm-flash-crash-cat"
+license: MIT
+version: "1.0.0"
+date-released: "2025-04-08"
+keywords:
+  - flash-crash
+  - large-language-models
+  - agent-based-model
+  - systemic-risk
+  - hawkes-process
+  - computational-asymmetry
+  - market-microstructure
+  - financial-innovation

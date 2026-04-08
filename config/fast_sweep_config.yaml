@@ -1,0 +1,45 @@
+simulation:
+  n_agents: 100          # smaller for faster validation
+  n_ticks: 500           # fewer ticks
+  n_mc_runs: 5           # fewer MC runs
+  tick_duration_ms: 100
+  seed_base: 42
+
+market:
+  initial_price: 100.0
+  tick_size: 0.01
+  lot_size: 100
+  lob_depth: 10
+
+agents:
+  llm_fraction: 0.30
+  zi_fraction: 0.40
+  human_proxy_fraction: 0.30
+  llm_homogeneity: 0.80
+  llm_model: "google/gemma-3-27b-it"
+  llm_model_alt: "gpt-4o-mini"
+  primary_prompt: "momentum_aware_v1"
+  alt_prompt: "contrarian_v1"
+
+stress:
+  scenarios:
+    - name: "liquidity_gap"
+      trigger_tick: 200
+      zi_withdrawal_fraction: 0.70
+    - name: "fat_finger"
+      trigger_tick: 200
+      shock_size_pct: -5.0
+    - name: "news_shock"
+      trigger_tick: 200
+      sentiment_signal: -0.90
+
+hawkes:
+  kernel: "exponential"
+  max_iter: 500
+  tol: 1e-6
+
+sweep:
+  # Fast sweep: 4×2×2×5 = 80 runs, ~5-8 min total
+  llm_homogeneity_values: [0.0, 0.4, 0.8, 1.0]
+  llm_fraction_values: [0.20, 0.50]
+  scenarios: ["news_shock", "fat_finger"]
